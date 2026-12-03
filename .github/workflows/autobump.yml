@@ -40,12 +40,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          prs="$(gh pr list --author app/github-actions --state open --json number --jq '.[].number')"
+          prs="$(gh pr list --state open --json number,author,headRefName --jq '.[] | select(.author.login == "app/github-actions" and (.headRefName | startswith("bump-"))) | .number')"
           if [ -z "$prs" ]; then
             echo "没有待合并的 bump PR"
             exit 0
           fi
           for pr in $prs; do
             echo "合并 #$pr"
-            gh pr merge "$pr" --squash --delete-branch || echo "::warning::合并 #$pr 失败，需要人工处理"
+            gh pr merge "$pr" --squash --delete-branch
           done
