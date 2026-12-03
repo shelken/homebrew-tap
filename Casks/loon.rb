@@ -2,7 +2,8 @@ cask "loon" do
   version "0.5.0.1011"
   sha256 "5dba952ca182099c17cd8230f97ba7d4894453d7f279b588577113b37b0740b1"
 
-  url "https://github.com/Loon0x00/Loon4Mac/releases/download/#{version.major_minor_patch}(#{version.split(".").last})/Loon-#{version.major_minor_patch}-beta-#{version.split(".").last}.dmg"
+  build = version.split(".").last
+  url "https://github.com/Loon0x00/Loon4Mac/releases/download/#{version.major_minor_patch}(#{build})/Loon-#{version.major_minor_patch}-beta-#{build}.dmg"
   name "Loon"
   desc "Network tool"
   homepage "https://github.com/Loon0x00/Loon4Mac"
