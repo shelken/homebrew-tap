@@ -1,6 +1,6 @@
 cask "loon" do
-  version "0.5.0.1022"
-  sha256 "77a921a3f977aca6f61963ede065be31250619bc08a19194efeefb162efc4ffe"
+  version "0.5.0.1023"
+  sha256 "fc428f22f60b5a3701b93e0b747f15242597ce51b0b21001c56c1547e6d399c4"
 
   build = version.split(".").last
   url "https://github.com/Loon0x00/Loon4Mac/releases/download/#{version.major_minor_patch}(#{build})/Loon-#{version.major_minor_patch}-beta-#{build}.dmg"
